@@ -1,78 +1,124 @@
 # BookSphere 📚
+### A digital marketplace connecting independent authors and readers
 
-**BookSphere is an Android reading and publishing app that brings readers and independent authors together.** Readers can discover books, preview uploaded manuscripts, and continue reading; authors can publish their work and manage book details from the app.
+BookSphere is an Android application developed as part of our group's **entrepreneurship project**. The idea is to make digital publishing more accessible to independent authors while giving readers one place to discover, preview, and read books.
 
-Repository: [Jaiswaran/BookSphere](https://github.com/Jaiswaran/BookSphere)
+Instead of treating authors only as content suppliers, BookSphere is designed around a direct relationship between creators and readers: authors can bring their work to the platform, and readers can explore books before deciding to unlock the complete reading experience.
 
-## What the app is for
+> **Project status:** Completed academic entrepreneurship project and Android application prototype. This repository contains the implementation created for the project.
 
-BookSphere aims to make digital reading more approachable while giving authors a direct way to share their work. The project is built as a native Android application, with a local data layer for responsiveness and Supabase services for remote data and file storage.
+[![Platform](https://img.shields.io/badge/Platform-Android-green?logo=android)](https://developer.android.com/)
+[![Language](https://img.shields.io/badge/Language-Kotlin-purple?logo=kotlin)](https://kotlinlang.org/)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-blue)](https://developer.android.com/compose)
+[![Backend](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase)](https://supabase.com/)
 
-## Features
+---
 
-Features represented in the current codebase include:
+## The idea
 
-- **Book discovery and catalog UI** for browsing book details and sample content.
-- **Author Studio** for book publishing workflows.
-- **PDF-based manuscript workflow**, including upload and preview generation from uploaded PDF content.
-- **Preview and full-reading access rules** so preview access and full-manuscript access can be handled separately.
-- **Reader progress and local persistence** using Room and DataStore.
-- **Remote backend integration** with Supabase Postgres APIs, Authentication, and Storage.
-- **Google sign-in support components** through Android Credential Manager dependencies.
-- **Automated tests** covering repository behavior, publishing, discovery and previews, access entitlements, security policies, and stability.
+Independent authors can face barriers when trying to publish and reach readers. At the same time, readers need a convenient way to discover new books and decide whether a book is worth reading.
 
-> This README describes the implemented app structure and intended workflows. Payment processing, author payouts, and production DRM are not documented as implemented features unless they are added to the codebase.
+BookSphere explores a simple solution: **a reader-and-author marketplace built around digital books, in-app previews, and a dedicated reading experience.**
 
-## Tech stack
+### Who it serves
 
-| Area | Technology |
+- **Readers** who want to discover books, preview content, and keep their reading in one library.
+- **Independent authors** who want to publish their work and manage their books through a dedicated author space.
+
+## What BookSphere offers
+
+The following capabilities are represented in the Android project:
+
+### For readers
+- **Discover books:** Browse a catalogue and open individual book details.
+- **Preview before unlocking:** View preview content before gaining access to the complete manuscript.
+- **In-app PDF reader:** Read the actual uploaded PDF pages in a paginated reading interface.
+- **Personal library:** Access books associated with the reader's library.
+- **Reading progress:** Save and restore reading progress.
+- **Reading lists and profile:** Organise reading interests and manage profile information.
+- **Reading controls:** Use reader controls such as page navigation and light/dark reading modes.
+
+### For authors
+- **Author Studio:** A dedicated space for author-facing publishing workflows.
+- **Publish books:** Enter book information and submit a manuscript through the publishing flow.
+- **PDF manuscript workflow:** Select and upload PDF content for the book.
+- **Book management:** View and manage author book information.
+- **Author profile:** Maintain author-facing profile details and verification request flows.
+- **Earnings and circulation interface:** View author-oriented sales and circulation metrics presented in the app.
+
+### Platform and account capabilities
+- Email-based sign-up and sign-in flows.
+- Google sign-in integration through Android Credential Manager components.
+- Supabase-backed authentication, database access, and file storage integration.
+- Local data persistence for responsive app experiences.
+- Validation and error-handling paths around publishing and reading.
+
+*Note: The repository contains application workflows and UI for purchases, author revenue, and related metrics. Actual payment-gateway settlement, real-world author payouts, and production DRM should not be assumed from those screens alone.*
+
+---
+
+## Technology
+
+| Layer | Technologies |
 | --- | --- |
-| Platform | Native Android |
-| Language | Kotlin |
+| Android development | Kotlin, Android SDK |
 | UI | Jetpack Compose, Material 3 |
-| Build system | Gradle with Kotlin DSL and version catalog |
-| Remote backend | Supabase (Postgres/PostgREST, Auth, Storage) |
-| Local persistence | Room, DataStore |
-| Networking | Ktor / OkHttp-based dependencies |
-| Image loading | Coil |
-| Tests | JUnit, Robolectric, Android UI/instrumentation testing, Roborazzi |
+| Architecture | ViewModel, repository pattern, Kotlin Coroutines and Flow |
+| Backend | Supabase |
+| Backend services | Supabase Auth, Postgres/PostgREST, Storage |
+| Local data | Room, Preferences DataStore |
+| Networking | Ktor, OkHttp, Retrofit, Moshi |
+| Images | Coil |
+| Authentication integration | Android Credential Manager, Google ID |
+| Build and dependencies | Gradle Kotlin DSL, Version Catalog, KSP |
+| Testing | JUnit, Robolectric, Compose UI testing, Roborazzi |
+| CI | GitHub Actions APK build workflow |
 
-## Project structure
+## Application structure
+
+The code is organised by responsibility:
 
 ```text
 BookSphere/
 ├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/example/
-│       │   │   ├── data/
-│       │   │   │   ├── local/       # Room database, entities, DAOs, progress storage
-│       │   │   │   ├── remote/      # Supabase client and DTOs
-│       │   │   │   └── repository/  # Data and publishing workflows
-│       │   │   ├── model/           # App models and state types
-│       │   │   ├── ui/              # ViewModel, components and screens
-│       │   │   └── MainActivity.kt
-│       │   └── AndroidManifest.xml
-│       ├── test/                    # Unit and integration-style tests
-│       └── androidTest/             # Instrumentation tests
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/example/
+│   │   │   │   ├── data/
+│   │   │   │   │   ├── local/        # Room entities, DAOs and database
+│   │   │   │   │   ├── remote/       # Supabase client and DTOs
+│   │   │   │   │   └── repository/   # Data, account and book workflows
+│   │   │   │   ├── model/            # Application models and UI states
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── components/   # Reusable Compose components
+│   │   │   │   │   ├── screens/      # Reader, discovery, library and author UI
+│   │   │   │   │   └── theme/        # App theme, colour and typography
+│   │   │   │   ├── util/             # PDF, validation and helper utilities
+│   │   │   │   └── MainActivity.kt
+│   │   │   └── AndroidManifest.xml
+│   │   ├── test/                     # Unit and integration-style tests
+│   │   └── androidTest/              # Android instrumentation tests
+│   └── build.gradle.kts
 ├── gradle/
-│   └── libs.versions.toml           # Dependency version catalog
+│   └── libs.versions.toml
 ├── supabase/
-│   └── migrations/                  # SQL migrations and RLS/storage policies
-├── .env.example                     # Example local configuration
+│   └── migrations/                   # Database and security-policy migrations
+├── .github/workflows/
+│   └── build-apk.yml                 # Automated debug APK build
+├── .env.example                      # Local configuration template
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
 
-## Requirements
+## Run the Android app
 
-- Android Studio with support for the project's Gradle and Android Gradle Plugin versions
-- JDK version compatible with the Gradle project (JDK 17 is a good starting point; use the version required by your installed Android Gradle Plugin)
-- Android SDK for the project's configured compile SDK
-- A Supabase project for backend functionality
+### Prerequisites
 
-## Getting started
+- Android Studio
+- JDK 17
+- Android SDK matching the project's configured compile SDK
+- A Supabase project for remote features
+- Google OAuth configuration if you intend to test Google sign-in
 
 ### 1. Clone the repository
 
@@ -81,15 +127,15 @@ git clone https://github.com/Jaiswaran/BookSphere.git
 cd BookSphere
 ```
 
-### 2. Open the project
+### 2. Open in Android Studio
 
-Open the repository folder in Android Studio and allow Gradle to sync. Use the included Gradle wrapper where available rather than installing a separate Gradle version.
+Open the project folder in Android Studio and allow Gradle to sync.
 
-### 3. Configure Supabase
+### 3. Configure environment values
 
-The app reads Supabase settings through the Gradle Secrets plugin. Start by reviewing `.env.example`.
+The project uses the Secrets Gradle Plugin. Create a local `.env` file in the repository root using `.env.example` as a reference.
 
-Create a local `.env` file in the repository root (do not commit it) and set your project values:
+Example:
 
 ```properties
 SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
@@ -97,84 +143,80 @@ SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 WEB_CLIENT_ID=YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID
 ```
 
-- Use your own Supabase project URL and **publishable** key.
-- Configure the Google OAuth web client ID if you use Google sign-in.
-- Never place a Supabase service-role key or other server-side secret in the Android app.
-- Keep real credentials out of Git. The checked-in `.env.example` is a template, not a place for personal secrets.
+Use credentials from your own Supabase and Google Cloud projects. Do not commit your local `.env` file, service-role keys, signing keys, or other private credentials.
 
-### 4. Configure the Supabase backend
+### 4. Set up Supabase
 
-1. Create or select the Supabase project used by your app.
-2. Review the SQL files under `supabase/migrations/`.
-3. Apply the required migrations to the target project in order, using the Supabase SQL Editor or your normal migration workflow.
-4. Confirm that the relevant tables, Storage buckets, and Row Level Security (RLS) / Storage policies exist before testing publishing or uploads.
+1. Create a Supabase project.
+2. Review the SQL migration files in `supabase/migrations/`.
+3. Apply the migrations to your project in the intended order.
+4. Configure the required database tables, Storage buckets, authentication providers, Row Level Security policies, and Storage policies.
+5. Confirm that your Supabase schema and policies match the app's data models before testing remote operations.
 
-In particular, the repository includes `20261023000000_fix_reader_book_publishing_storage_policies.sql`, which updates book-publishing and Storage policies. Apply the migration if it has not already been applied to your Supabase project.
+A successful local Android build does not, by itself, confirm that the remote backend is configured correctly.
 
-**Important:** The app's database schema and access policies must match the code. A successful Android build does not prove that remote authentication, database access, or PDF uploads are configured correctly.
-
-### 5. Build and run
-
-From the repository root, use the Gradle wrapper:
+### 5. Build
 
 **Windows (PowerShell):**
+
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
 **macOS / Linux:**
+
 ```bash
 ./gradlew assembleDebug
 ```
 
-Open the project in Android Studio, select an emulator or connected Android device, and run the `app` configuration. If the wrapper script is not present in your checkout, use Android Studio's Gradle sync/build actions or restore the wrapper files for the project.
+You can also select an emulator or connected Android device in Android Studio and run the app configuration.
 
-## Running tests
+## Tests
 
-Run the local unit-test suite with:
+Run unit tests with:
 
 **Windows:**
+
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
 **macOS / Linux:**
+
 ```bash
 ./gradlew :app:testDebugUnitTest
 ```
 
-For connected-device tests, use:
+For tests that require a connected emulator or device:
 
 ```bash
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-The connected-device command requires a running emulator or a connected Android device. These commands are instructions; test results depend on your local environment and backend configuration.
+The repository includes tests around repository behaviour, publishing, previews, reading entitlements, security and application stability. Test outcomes depend on the local Android environment and any required backend configuration.
 
-## Backend and data notes
+## APK builds
 
-- **Supabase** is the remote backend for database, authentication, and object storage operations.
-- **Room** stores local app data, and **DataStore** is used for reading-progress-related persistence.
-- **RLS and Storage policies matter.** Do not disable them as a shortcut for production. Configure policies to grant only the access each reader or author needs.
-- PDF upload and preview flows depend on valid Storage permissions, supported file content, and the matching backend schema/policies.
-- Do not commit API secrets, signing keystores, passwords, or release credentials.
+A GitHub Actions workflow is available at `.github/workflows/build-apk.yml`. It can be triggered manually or by relevant source/build-file changes. The workflow builds a **debug APK** and uploads it as a workflow artifact.
 
-## Continuous integration
+To download an artifact, open the repository's **Actions** tab, select a successful **Build BookSphere APK** run, and download **BookSphere-debug-APK**.
 
-A GitHub Actions workflow is present at `.github/workflows/build-apk.yml`. Check that workflow for the exact build steps and required repository secrets before relying on it for CI or release builds.
+## Project background
 
-## Contributing
+BookSphere began as our group's entrepreneurship idea: create value for both sides of the reading ecosystem by giving independent authors a publishing channel and readers a simple digital reading experience.
 
-1. Create a branch for your change.
-2. Keep changes focused and follow the existing Kotlin/Compose patterns.
-3. Add or update tests for changes to publishing, preview access, repository behavior, or security rules.
-4. Verify the relevant Gradle build and tests locally.
-5. Open a pull request with a clear summary and testing notes.
+The Android app in this repository is the implementation of that idea. It represents the product work completed for the academic project, including the reader experience, author-facing workflows, PDF handling, application architecture, and backend integration.
 
-## License
+## Team and acknowledgement
 
-A license file was not confirmed during this repository inspection. Add a `LICENSE` file and update this section before redistributing the project under a specific license.
+Built as a group entrepreneurship project.
+
+The repository owner and project implementation: **[Jaiswaran](https://github.com/Jaiswaran)**.
+
+## Repository
+
+[https://github.com/Jaiswaran/BookSphere](https://github.com/Jaiswaran/BookSphere)
 
 ---
 
-Built to help readers discover books and give authors a practical way to share their work.
+**BookSphere — Creating value for both authors and readers.**
